@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Alert_Configuration__c</fullName>
+    <description>The alert rule that triggered this alert.</description>
+    <externalId>false</externalId>
+    <label>Alert Configuration</label>
+    <referenceTo>sfdcdpd_Alert_Configuration__c</referenceTo>
+    <relationshipLabel>Alert History</relationshipLabel>
+    <relationshipName>sfdcdpd_Alert_History</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+    <deleteConstraint>SetNull</deleteConstraint>
+</CustomField>

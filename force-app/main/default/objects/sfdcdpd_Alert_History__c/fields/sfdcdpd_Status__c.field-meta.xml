@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Status__c</fullName>
+    <description>Current status of this alert.</description>
+    <externalId>false</externalId>
+    <label>Status</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>New</fullName><default>true</default><label>New</label></value>
+            <value><fullName>Acknowledged</fullName><default>false</default><label>Acknowledged</label></value>
+            <value><fullName>Resolved</fullName><default>false</default><label>Resolved</label></value>
+            <value><fullName>Auto-Resolved</fullName><default>false</default><label>Auto-Resolved</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Platform Event fired when the Consumption Tracker detects an anomaly in Data Cloud credit usage.</description>
+    <eventType>HighVolume</eventType>
+    <label>Cost Alert</label>
+    <pluralLabel>Cost Alerts</pluralLabel>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+</CustomObject>

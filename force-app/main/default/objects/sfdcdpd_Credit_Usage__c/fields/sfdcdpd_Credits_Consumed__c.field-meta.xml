@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Credits_Consumed__c</fullName>
+    <description>Number of Data Cloud credits consumed in this period.</description>
+    <externalId>false</externalId>
+    <label>Credits Consumed</label>
+    <precision>18</precision>
+    <required>true</required>
+    <scale>2</scale>
+    <type>Number</type>
+</CustomField>

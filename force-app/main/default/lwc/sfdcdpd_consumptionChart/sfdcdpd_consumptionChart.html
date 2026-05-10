@@ -1,0 +1,49 @@
+<template>
+    <div class="slds-var-p-around_medium">
+        <div class="slds-grid slds-gutters slds-var-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-combobox
+                    name="timeRange"
+                    label="Time Range"
+                    value={selectedTimeRange}
+                    options={timeRangeOptions}
+                    onchange={handleTimeRangeChange}
+                    variant="label-hidden"
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+                <lightning-combobox
+                    name="resourceType"
+                    label="Resource Type"
+                    value={selectedResourceType}
+                    options={resourceTypeOptions}
+                    onchange={handleResourceTypeChange}
+                    variant="label-hidden"
+                ></lightning-combobox>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading chart data"></lightning-spinner>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={hasData}>
+                <div class="chart-container">
+                    <canvas lwc:dom="manual" class="consumption-canvas"></canvas>
+                </div>
+            </template>
+            <template if:false={hasData}>
+                <div class="slds-align_absolute-center slds-var-p-around_large">
+                    <div class="slds-text-align_center">
+                        <lightning-icon icon-name="utility:info" size="large" class="slds-var-m-bottom_small"></lightning-icon>
+                        <p class="slds-text-heading_small">No consumption data available yet.</p>
+                        <p class="slds-text-body_regular slds-var-m-top_x-small">
+                            Data will appear once the scheduled collection job has run.
+                        </p>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

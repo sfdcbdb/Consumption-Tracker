@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <description>Main dashboard for Data Cloud credit consumption monitoring.</description>
+    <flexiPage>sfdcdpd_Consumption_Tracker_Page</flexiPage>
+    <label>Consumption Tracker</label>
+    <motif>Custom85: Thermometer</motif>
+</CustomTab>

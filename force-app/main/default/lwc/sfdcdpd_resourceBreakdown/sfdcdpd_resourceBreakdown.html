@@ -1,0 +1,26 @@
+<template>
+    <div class="slds-var-p-around_medium">
+        <template if:true={hasData}>
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_1-of-2">
+                    <div class="chart-container">
+                        <canvas lwc:dom="manual" class="breakdown-canvas"></canvas>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-datatable
+                        key-field="resourceType"
+                        data={tableData}
+                        columns={columns}
+                        hide-checkbox-column
+                    ></lightning-datatable>
+                </div>
+            </div>
+        </template>
+        <template if:false={hasData}>
+            <div class="slds-align_absolute-center slds-var-p-around_large">
+                <p class="slds-text-body_regular">No breakdown data available yet.</p>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Notification_Channel__c</fullName>
+    <description>How the admin wants to be notified when an anomaly is detected.</description>
+    <externalId>false</externalId>
+    <label>Notification Channel</label>
+    <required>true</required>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Email</fullName><default>true</default><label>Email</label></value>
+            <value><fullName>Slack</fullName><default>false</default><label>Slack</label></value>
+            <value><fullName>Custom Notification</fullName><default>false</default><label>Custom Notification</label></value>
+            <value><fullName>Platform Event</fullName><default>false</default><label>Platform Event</label></value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

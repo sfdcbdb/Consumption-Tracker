@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Audit trail of all anomaly alerts fired by the Consumption Tracker.</description>
+    <label>Alert History</label>
+    <nameField>
+        <displayFormat>AH-{0000000}</displayFormat>
+        <label>Alert Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Alert History</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

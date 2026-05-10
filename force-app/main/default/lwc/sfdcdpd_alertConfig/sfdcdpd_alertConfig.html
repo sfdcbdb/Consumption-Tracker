@@ -1,0 +1,154 @@
+<template>
+    <div class="slds-var-p-around_medium">
+        <div class="slds-grid slds-var-m-bottom_medium">
+            <div class="slds-col">
+                <h3 class="slds-text-heading_small">Alert Configurations</h3>
+                <p class="slds-text-body_small slds-var-m-top_xx-small">
+                    Configure anomaly detection thresholds per resource type. Alerts fire when consumption
+                    exceeds the rolling average by the specified number of standard deviations (sigma).
+                </p>
+            </div>
+            <div class="slds-col slds-shrink-none">
+                <lightning-button
+                    label="New Alert Rule"
+                    icon-name="utility:add"
+                    onclick={handleNewConfig}
+                    variant="brand"
+                ></lightning-button>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading configurations"></lightning-spinner>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={hasConfigs}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={configurations} for:item="config">
+                        <div key={config.Id} class="slds-col slds-size_1-of-2 slds-var-m-bottom_medium">
+                            <lightning-card>
+                                <h3 slot="title">
+                                    <lightning-icon
+                                        icon-name={config.statusIcon}
+                                        size="x-small"
+                                        class="slds-var-m-right_x-small"
+                                    ></lightning-icon>
+                                    {config.Name}
+                                </h3>
+                                <div slot="actions">
+                                    <lightning-button-icon
+                                        icon-name="utility:edit"
+                                        alternative-text="Edit"
+                                        onclick={handleEdit}
+                                        data-id={config.Id}
+                                    ></lightning-button-icon>
+                                </div>
+                                <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+                                    <dl class="slds-dl_horizontal">
+                                        <dt class="slds-dl_horizontal__label">Resource Type</dt>
+                                        <dd class="slds-dl_horizontal__detail">{config.sfdcdpd_Resource_Type__c}</dd>
+                                        <dt class="slds-dl_horizontal__label">Sigma Threshold</dt>
+                                        <dd class="slds-dl_horizontal__detail">{config.sfdcdpd_Sigma_Threshold__c}σ</dd>
+                                        <dt class="slds-dl_horizontal__label">Hard Limit</dt>
+                                        <dd class="slds-dl_horizontal__detail">{config.formattedLimit}</dd>
+                                        <dt class="slds-dl_horizontal__label">Channels</dt>
+                                        <dd class="slds-dl_horizontal__detail">{config.sfdcdpd_Notification_Channel__c}</dd>
+                                    </dl>
+                                </div>
+                            </lightning-card>
+                        </div>
+                    </template>
+                </div>
+            </template>
+            <template if:false={hasConfigs}>
+                <div class="slds-align_absolute-center slds-var-p-around_large">
+                    <div class="slds-text-align_center">
+                        <p class="slds-text-heading_small">No alert rules configured.</p>
+                        <p class="slds-text-body_regular slds-var-m-top_x-small">
+                            Create your first alert rule to start monitoring consumption anomalies.
+                        </p>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <!-- Edit / New Modal -->
+        <template if:true={showModal}>
+            <section class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__header">
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            class="slds-modal__close"
+                            onclick={handleCloseModal}
+                        ></lightning-button-icon>
+                        <h2 class="slds-text-heading_medium">{modalTitle}</h2>
+                    </div>
+                    <div class="slds-modal__content slds-var-p-around_medium">
+                        <lightning-input
+                            label="Alert Name"
+                            value={editConfig.Name}
+                            onchange={handleFieldChange}
+                            data-field="Name"
+                            required
+                        ></lightning-input>
+                        <lightning-combobox
+                            label="Resource Type"
+                            value={editConfig.sfdcdpd_Resource_Type__c}
+                            options={resourceTypeOptions}
+                            onchange={handleFieldChange}
+                            data-field="sfdcdpd_Resource_Type__c"
+                            required
+                            class="slds-var-m-top_small"
+                        ></lightning-combobox>
+                        <lightning-input
+                            type="number"
+                            label="Sigma Threshold"
+                            value={editConfig.sfdcdpd_Sigma_Threshold__c}
+                            step="0.1"
+                            min="0.5"
+                            max="10"
+                            onchange={handleFieldChange}
+                            data-field="sfdcdpd_Sigma_Threshold__c"
+                            required
+                            class="slds-var-m-top_small"
+                            field-level-help="Number of standard deviations above the mean that triggers an alert. Lower = more sensitive. Recommended: 2.0"
+                        ></lightning-input>
+                        <lightning-input
+                            type="number"
+                            label="Hard Credit Limit (per hour)"
+                            value={editConfig.sfdcdpd_Credits_Per_Hour_Limit__c}
+                            onchange={handleFieldChange}
+                            data-field="sfdcdpd_Credits_Per_Hour_Limit__c"
+                            class="slds-var-m-top_small"
+                            field-level-help="Optional absolute ceiling. Alert fires regardless of sigma if this is exceeded."
+                        ></lightning-input>
+                        <lightning-dual-listbox
+                            label="Notification Channels"
+                            source-label="Available"
+                            selected-label="Selected"
+                            options={channelOptions}
+                            value={selectedChannels}
+                            onchange={handleChannelChange}
+                            class="slds-var-m-top_small"
+                        ></lightning-dual-listbox>
+                        <lightning-input
+                            type="toggle"
+                            label="Active"
+                            checked={editConfig.sfdcdpd_Is_Active__c}
+                            onchange={handleToggleActive}
+                            class="slds-var-m-top_small"
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseModal}></lightning-button>
+                        <lightning-button label="Save" variant="brand" onclick={handleSave} class="slds-var-m-left_x-small"></lightning-button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

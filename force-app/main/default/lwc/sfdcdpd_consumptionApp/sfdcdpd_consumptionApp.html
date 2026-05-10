@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Consumption Tracker" icon-name="standard:dashboard">
+        <div class="slds-var-p-horizontal_medium">
+
+            <div class="slds-grid slds-gutters slds-var-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="stat-card">
+                        <p class="stat-value">{formattedCreditsToday}</p>
+                        <p class="stat-label">Credits Today</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="stat-card">
+                        <p class="stat-value">{formattedCreditsMonth}</p>
+                        <p class="stat-label">Credits This Month</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <div class="stat-card">
+                        <p class="stat-value stat-value--budget">{budgetPercentage}%</p>
+                        <p class="stat-label">Budget Consumed</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <div class={alertStatClass}>
+                        <p class="stat-value">{activeAlerts}</p>
+                        <p class="stat-label">Active Alerts</p>
+                    </div>
+                </div>
+            </div>
+
+            <lightning-tabset>
+                <lightning-tab label="Consumption" icon-name="utility:chart">
+                    <c-sfdcdpd_consumption-chart></c-sfdcdpd_consumption-chart>
+                </lightning-tab>
+                <lightning-tab label="Resource Breakdown" icon-name="utility:breakdown">
+                    <c-sfdcdpd_resource-breakdown
+                        breakdown-data={breakdownData}>
+                    </c-sfdcdpd_resource-breakdown>
+                </lightning-tab>
+                <lightning-tab label="Alerts" icon-name="utility:warning">
+                    <c-sfdcdpd_alert-history></c-sfdcdpd_alert-history>
+                </lightning-tab>
+                <lightning-tab label="Settings" icon-name="utility:settings">
+                    <c-sfdcdpd_alert-config></c-sfdcdpd_alert-config>
+                </lightning-tab>
+            </lightning-tabset>
+
+        </div>
+    </lightning-card>
+</template>

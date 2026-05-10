@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <defaultLandingTab>sfdcdpd_Consumption_Tracker</defaultLandingTab>
+    <description>Monitor and manage Data Cloud credit consumption with anomaly detection and automated alerting.</description>
+    <formFactors>
+        <formFactor>Large</formFactor>
+    </formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <label>Consumption Tracker</label>
+    <navType>Standard</navType>
+    <tabs>sfdcdpd_Consumption_Tracker</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

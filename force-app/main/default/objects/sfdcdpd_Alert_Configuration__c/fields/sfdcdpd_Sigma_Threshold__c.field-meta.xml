@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Sigma_Threshold__c</fullName>
+    <description>Number of standard deviations above the mean that triggers an alert. Default is 2.0.</description>
+    <defaultValue>2.0</defaultValue>
+    <externalId>false</externalId>
+    <label>Sigma Threshold</label>
+    <precision>4</precision>
+    <required>true</required>
+    <scale>1</scale>
+    <type>Number</type>
+</CustomField>

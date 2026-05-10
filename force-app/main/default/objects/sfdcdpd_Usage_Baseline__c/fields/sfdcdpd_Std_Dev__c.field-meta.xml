@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Std_Dev__c</fullName>
+    <description>Standard deviation of hourly credit consumption.</description>
+    <externalId>false</externalId>
+    <label>Standard Deviation</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>4</scale>
+    <type>Number</type>
+</CustomField>

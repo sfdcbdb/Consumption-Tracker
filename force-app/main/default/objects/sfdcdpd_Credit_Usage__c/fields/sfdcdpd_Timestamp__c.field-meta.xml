@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Timestamp__c</fullName>
+    <description>The date/time when this consumption snapshot was recorded.</description>
+    <externalId>false</externalId>
+    <label>Timestamp</label>
+    <required>true</required>
+    <type>DateTime</type>
+</CustomField>

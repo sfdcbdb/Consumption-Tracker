@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Sigma_Distance__c</fullName>
+    <description>How many standard deviations above the mean this anomaly was.</description>
+    <externalId>false</externalId>
+    <label>Sigma Distance</label>
+    <precision>8</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Number</type>
+</CustomField>

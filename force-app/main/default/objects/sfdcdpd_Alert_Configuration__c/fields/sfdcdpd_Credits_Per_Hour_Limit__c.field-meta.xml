@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Credits_Per_Hour_Limit__c</fullName>
+    <description>Hard ceiling in credits per hour. Alert fires if exceeded regardless of standard deviation.</description>
+    <externalId>false</externalId>
+    <label>Credits Per Hour Limit</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Number</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Admin-defined alert rules and notification preferences for consumption anomalies.</description>
+    <label>Alert Configuration</label>
+    <nameField>
+        <label>Alert Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Alert Configurations</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

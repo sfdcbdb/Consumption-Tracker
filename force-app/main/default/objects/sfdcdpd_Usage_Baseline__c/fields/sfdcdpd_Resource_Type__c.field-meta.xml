@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <fullName>sfdcdpd_Resource_Type__c</fullName>
+    <description>The resource type this baseline applies to.</description>
+    <externalId>false</externalId>
+    <label>Resource Type</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Ingestion</fullName><default>false</default><label>Ingestion</label></value>
+            <value><fullName>Segment Refresh</fullName><default>false</default><label>Segment Refresh</label></value>
+            <value><fullName>Identity Resolution</fullName><default>false</default><label>Identity Resolution</label></value>
+            <value><fullName>Calculated Insights</fullName><default>false</default><label>Calculated Insights</label></value>
+            <value><fullName>Activation</fullName><default>false</default><label>Activation</label></value>
+            <value><fullName>Data Transform</fullName><default>false</default><label>Data Transform</label></value>
+            <value><fullName>Other</fullName><default>false</default><label>Other</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,8 @@
+:host {
+    --slds-c-modal-sizing-width: 40rem;
+}
+
+.slds-dl_horizontal__label {
+    font-weight: 600;
+    color: var(--slds-g-color-neutral-base-30, #444);
+}

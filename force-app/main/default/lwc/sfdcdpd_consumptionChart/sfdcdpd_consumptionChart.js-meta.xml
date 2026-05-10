@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/schemas/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>false</isExposed>
+    <masterLabel>Consumption Chart</masterLabel>
+    <description>Line chart showing hourly/daily credit consumption by resource type.</description>
+</LightningComponentBundle>

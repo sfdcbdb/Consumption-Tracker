@@ -1,0 +1,54 @@
+<template>
+    <div class="slds-var-p-around_medium">
+        <div class="slds-grid slds-gutters slds-var-m-bottom_medium">
+            <div class="slds-col slds-size_1-of-4">
+                <lightning-combobox
+                    name="statusFilter"
+                    label="Status"
+                    value={selectedStatus}
+                    options={statusOptions}
+                    onchange={handleStatusChange}
+                    variant="label-hidden"
+                ></lightning-combobox>
+            </div>
+            <div class="slds-col">
+                <lightning-button
+                    label="Refresh"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}
+                    variant="neutral"
+                ></lightning-button>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading alerts"></lightning-spinner>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={hasAlerts}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={alerts}
+                    columns={columns}
+                    hide-checkbox-column
+                    onrowaction={handleRowAction}
+                    sorted-by={sortedBy}
+                    sorted-direction={sortedDirection}
+                    onsort={handleSort}
+                ></lightning-datatable>
+            </template>
+            <template if:false={hasAlerts}>
+                <div class="slds-align_absolute-center slds-var-p-around_large empty-state">
+                    <div class="slds-text-align_center">
+                        <lightning-icon icon-name="utility:success" size="large" variant="success" class="slds-var-m-bottom_small"></lightning-icon>
+                        <p class="slds-text-heading_small">No alerts found.</p>
+                        <p class="slds-text-body_regular slds-var-m-top_x-small">
+                            Your Data Cloud consumption is within normal parameters.
+                        </p>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>
